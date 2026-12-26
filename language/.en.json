@@ -80,6 +80,7 @@
               },
               {
                 "label": "Contents",
+                "entity": "content",
                 "field": {
                   "label": "Content",
                   "fields": [
