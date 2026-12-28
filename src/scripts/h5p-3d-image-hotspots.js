@@ -35,7 +35,7 @@ export default class ThreeDImageHotspots extends H5P.EventDispatcher {
     this.params.hotspots.hotspots = (this.params.hotspots.hotspots ?? [])
       .filter((hotspot) => hotspot.surface && hotspot.label || !Array.isArray(hotspot.contents))
       .map((hotspot) => {
-        hotspot.label = Util.purifyHTML(hotspot.label);
+        hotspot.label = Util.toPlainText(hotspot.label);
         hotspot.contents = hotspot.contents.filter((content) => content.action?.library);
 
         return hotspot;

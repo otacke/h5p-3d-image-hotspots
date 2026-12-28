@@ -91,7 +91,7 @@ export default class Main {
       poster: poster.src,
       hotspots: this.params.hotspots?.hotspots,
       className: 'h5p-3d-image-hotspots-main',
-      alt: Util.purifyHTML(this.params.model.alt),
+      alt: Util.toPlainText(this.params.model.alt),
       size: this.params.size,
       a11y: this.params.a11y,
       hotspotColorDefault: this.params.visuals.hotspotColorDefault,
