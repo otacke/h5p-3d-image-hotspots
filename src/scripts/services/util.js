@@ -9,6 +9,10 @@ export default class Util {
     const [target, ...sources] = args;
     for (const source of sources) {
       for (const [key, value] of Object.entries(source)) {
+        if (key === '__proto__' || key === 'constructor') {
+          continue; // Prevent prototype pollution
+        }
+
         if (typeof target[key] === 'object' && typeof value === 'object') {
           this.extend(target[key], value);
         }
